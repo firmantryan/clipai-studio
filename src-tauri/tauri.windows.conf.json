@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "resources": {
+      "../bin/ffmpeg.exe": "ffmpeg.exe",
+      "../bin/whisper/": "whisper/",
+      "../bin/speaker/": "speaker/",
+      "../bin/onnxruntime.dll": "onnxruntime.dll",
+      "../bin/sherpa-onnx-c-api.dll": "sherpa-onnx-c-api.dll"
+    }
+  }
+}

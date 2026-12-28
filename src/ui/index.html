@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' file:; media-src file:; img-src data: 'self' file:; style-src 'self' 'unsafe-inline'">
+<title>ClipAI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img id="brand" src="logo.svg" alt="ClipAI">
+  <span class="title" id="projTitle">Untitled project</span>
+  <span class="grow"></span>
+  <button id="btnDl" class="ghost icon" title="Downloads"><svg class="dlRing" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="on" cx="18" cy="18" r="16"/></svg><i data-ic="unduh" data-size="18"></i><b id="dlBadge" class="hidden"></b></button>
+  <button id="btnProyek" class="ghost" title="My Projects"><i data-ic="proyek" data-size="18"></i><span>My Projects</span></button>
+  <button id="btnNew" class="ghost" title="New project"><i data-ic="baru" data-size="18"></i><span>New</span></button>
+  <button id="btnSettings" class="ghost" title="Settings"><i data-ic="pengaturan" data-size="18"></i><span>Settings</span></button>
+  <button id="btnTheme" class="ghost icon" title="Toggle light / dark mode"><i data-ic="tema" data-size="18"></i></button>
+  <button id="btnExport" class="primary"><i data-ic="export" data-size="16"></i><span>Export</span></button>
+</header>
+
+<section id="top">
+  <div class="panel" id="left">
+    <nav class="tabs top" data-group="l"><button data-tab="media" class="on"><i data-ic="media" data-size="20"></i><span>Media</span></button><button data-tab="pod"><i data-ic="klip" data-size="20"></i><span>Clips</span></button><button data-tab="audio"><i data-ic="audio" data-size="20"></i><span>Audio</span></button><button data-tab="text"><i data-ic="teks" data-size="20"></i><span>Text</span></button><button data-tab="shape"><i data-ic="bentuk" data-size="20"></i><span>Shapes</span></button><button data-tab="trans"><i data-ic="transisi" data-size="20"></i><span>Transitions</span></button><button data-tab="fx"><i data-ic="efek" data-size="20"></i><span>Effects</span></button></nav>
+    <div class="page" data-page="media">
+      <button id="btnAdd" class="import"><i data-ic="impor" data-size="18"></i><span>Import video / photo</span></button>
+      <button id="btnYt" class="wide"><i data-ic="unggah" data-size="18"></i><span>From YouTube link</span></button>
+      <p class="muted small">Drag files or folders here (including AVCHD camera card folders: .mts/.m2ts). Click the add button or drag to the timeline to use them.</p>
+      <input type="text" id="binSearch" placeholder="Search media…">
+      <div id="bin"></div>
+    </div>
+    <div class="page hidden" data-page="audio">
+      <h3>Voice-over</h3>
+      <div class="row"><button id="btnVo"><i data-ic="vo" data-size="18"></i><span>VO audio</span></button><span id="voName" class="muted small grow"></span><button id="voDel" title="Remove VO"><i data-ic="tutup" data-size="16"></i></button></div>
+      <p class="muted small">The VO block on the timeline can be moved.</p>
+      <label class="slider">VO script (for subtitles)<textarea id="voScript" rows="6" placeholder="Paste the text you used for the voice-over. &lt;#1#&gt; pause tags are ignored."></textarea></label>
+      <h3>Background music</h3>
+      <div class="row"><button id="btnMusic"><i data-ic="audio" data-size="18"></i><span>Music</span></button><span id="musicName" class="muted small grow"></span><button id="musicDel" title="Remove music"><i data-ic="tutup" data-size="16"></i></button></div>
+      <label class="slider">Original audio volume <span id="origVal"></span><input type="range" id="origVolume" min="0" max="100"></label>
+      <label class="slider">Music volume <span id="musVal"></span><input type="range" id="musicVolume" min="0" max="100"></label>
+      <label class="check"><input type="checkbox" id="audioPolish"> Polish audio on export (clean VO, duck music under VO, balanced volume)</label>
+      <h3>Auto sound effects</h3>
+      <p class="muted small">Added automatically along the timeline, heard in the preview and the export.</p>
+      <label class="check"><input type="checkbox" id="sfxTrans"> Whoosh on every transition</label>
+      <label class="check"><input type="checkbox" id="sfxKata"> Pop on key words (words marked with *asterisks*)</label>
+      <label class="check"><input type="checkbox" id="sfxJudul"> Ding when the opening title appears</label>
+      <label class="slider">Sound effect volume <span id="sfxVal"></span><input type="range" id="sfxVol" min="0" max="100"></label>
+      <div class="row"><button id="sfxTest1">Hear whoosh</button><button id="sfxTest2">Pop</button><button id="sfxTest3">Ding</button></div>
+    </div>
+    <div class="page hidden" data-page="pod">
+      <h3>Long video to clips</h3>
+      <p class="muted small">For podcasts or talking videos. ClipAI listens to everything, the AI picks the best parts, and each clip instantly gets kinetic captions, a face-following camera, and pauses/"umm" removed.</p>
+      <label class="slider">Source video<select id="podClip"></select></label>
+      <label class="slider">Clip length (seconds)</label>
+      <div class="row"><input type="number" id="podMin" min="8" max="600" value="30"><span class="muted">to</span><input type="number" id="podMax" min="13" max="900" value="60"></div>
+      <label class="slider">Number of clips<input type="number" id="podCount" min="1" max="50" value="5"></label>
+      <label class="check"><input type="checkbox" id="podAll"> All worthy parts</label>
+      <button id="btnPodYt" class="wide"><i data-ic="unggah" data-size="16"></i><span>Get video from a YouTube link</span></button>
+      <label class="slider">Clip type<select id="podJenis"><option value="otomatis">Auto (most engaging)</option><option value="komedi">Comedy / funny</option><option value="motivasi">Motivation / inspiring</option><option value="edukasi">Education / tips</option><option value="cerita">Story / experience</option><option value="panas">Hot take / controversial</option><option value="emosional">Emotional / touching</option><option value="fakta">Surprising facts</option><option value="bisnis">Business &amp; money</option></select></label>
+      <label class="slider">How to pick clips<select id="podMode"><option value="ai">Online AI (understands content, needs internet)</option><option value="offline">Offline (fast, no AI)</option></select></label>
+      <label class="slider">Listening accuracy<select id="podModel"><option value="cepat">Fast (60 MB)</option><option value="seimbang" selected>Balanced (190 MB)</option><option value="akurat">Accurate (550 MB, slower)</option></select></label>
+      <label class="slider">Video language<select id="podLang"><option value="auto">Auto detect</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select></label>
+      <textarea id="podBrief" rows="2" placeholder="Instructions (optional), e.g.: find the parts about health tips"></textarea>
+      <div id="gpuBox" class="note small"></div>
+      <label class="check"><input type="checkbox" id="podFillers"> Remove pauses &amp; "umm"</label>
+      <label class="check"><input type="checkbox" id="podCamera"> Auto camera follows faces</label>
+      <label class="check"><input type="checkbox" id="podSpeaker"> Follow whoever is speaking</label>
+      <label class="check"><input type="checkbox" id="podSplit"> Split top/bottom when two talk at once</label>
+      <label class="slider">Number of speakers<select id="podPeople"><option value="2">2 people</option><option value="3">3 people</option><option value="-1">Auto detect</option></select></label>
+      <label class="slider">Kinetic text theme<select id="podTema"></select></label>
+      <label class="check"><input type="checkbox" id="podBroll"> Insert b-roll from Media (add a note to each footage)</label>
+      <button id="btnPod" class="wide primary big"><i data-ic="otomatis" data-size="20"></i><span>Analyze &amp; find clips</span></button>
+      <button id="btnHasil" class="wide hidden">View clip results</button>
+      <p class="muted small">The speech model is downloaded once on first use. Only process videos you have the right to upload.</p>
+    </div>
+    <div class="page hidden" data-page="text">
+      <button id="btnAddSub" class="wide"><i data-ic="tambah" data-size="18"></i><span>Text at the playhead</span></button>
+      <label class="check"><input type="checkbox" id="useSubs"> Show text / subtitles</label>
+      <label class="slider">Opening title (first 3 seconds, mark key words with *asterisks*)<input type="text" id="hook" placeholder="e.g.: Stop *wasting* money"></label>
+      <h3>Text templates</h3>
+      <div class="chips" id="tplCats"></div>
+      <div id="templates"></div>
+      <div id="proBox" class="hidden"><h3>Kinetic Pro styles</h3><p class="muted small">Choose Mix to alternate styles, or pick one style for all text. Hover to see the motion.</p><div id="proGrid"></div></div>
+      <h3>Text list</h3>
+      <div id="subList"></div>
+    </div>
+    <div class="page hidden" data-page="shape">
+      <h3>Shapes</h3>
+      <p class="muted small">Click to place a shape at the playhead. Set its color, gradient, transparency, and outline in the Properties panel. In the preview: drag to move, pull a corner to resize.</p>
+      <div id="shapeGrid"></div>
+      <h3>Ready-made</h3>
+      <div id="shapeReady"></div>
+    </div>
+    <div class="page hidden" data-page="trans">
+      <p class="muted small">Click to apply to the selected clip, or to the cut at the playhead.</p>
+      <label class="check"><input type="checkbox" id="trAll"> Apply to all cuts</label>
+      <div class="chips" id="trTabs"></div>
+      <div id="trGrid"></div>
+    </div>
+    <div class="page hidden" data-page="fx">
+      <h3>Logo</h3>
+      <button id="btnLogo" class="wide">Choose logo (transparent PNG)</button>
+      <p id="logoName" class="muted small"></p>
+      <label class="check"><input type="checkbox" id="outro"> White outro + logo (2.5 sec, added on export)</label>
+      <button id="btnLogoDel" class="wide">Remove logo</button>
+      <h3>Brand template</h3>
+      <p class="muted small">Save your logo, outro, text style, edit style, and export settings once. New projects use them automatically.</p>
+      <div class="row"><button id="btnBrandSave">Save template</button><button id="btnBrandUse">Use</button></div>
+      <p class="muted small">Click a clip on the timeline, then pick an effect.</p>
+      <label class="check"><input type="checkbox" id="fxAll"> Apply to all clips</label>
+      <h3>Color filter</h3><div class="chips" data-fx="filter"></div>
+      <h3>Camera motion</h3><div class="chips" data-fx="motion"></div>
+      <h3>Progress bar</h3>
+      <p class="muted small">A bar that moves along the edge of the video. It keeps viewers watching to the end.</p>
+      <label class="check"><input type="checkbox" id="pbOn"> Show progress bar</label>
+      <div class="row"><label class="slider grow">Position<select id="pbPos"><option value="bawah">Bottom</option><option value="atas">Top</option></select></label><label class="slider">Color<input type="color" id="pbColor"></label></div>
+      <label class="slider">Thickness <span id="pbVal"></span><input type="range" id="pbTebal" min="4" max="40"></label>
+      <h3>Cover</h3>
+      <button id="btnCover" class="wide"><i data-ic="media" data-size="16"></i><span>Create TikTok cover</span></button>
+    </div>
+  </div>
+
+  <div class="split v" data-split="l" title="Drag to resize"></div>
+  <div class="panel" id="center">
+    <div class="phead"><b>Preview</b><span class="muted" id="resInfo"></span>
+      <span class="row0"><button id="btnSafe" class="ghost" title="Show the areas covered by TikTok's buttons and text">Safe zone</button><select id="pq" title="Preview image quality. Doesn't affect the export."><option value="ringan">Preview: Light</option><option value="sedang">Preview: Medium</option><option value="jernih">Preview: Sharp</option></select><select id="aspect"><option>9:16</option><option>16:9</option><option>1:1</option><option>4:5</option></select></span></div>
+    <div id="stage"><div id="frame"><video id="player" playsinline></video><video id="broll" class="hidden" muted playsinline></video><canvas id="splitCv" class="hidden"></canvas><div id="prepMsg" class="hidden"></div><div id="pbar" class="hidden"><i></i></div><div id="safeZone" class="hidden"><b class="sz-top">Tabs &amp; search</b><b class="sz-right">Like, comment, share buttons</b><b class="sz-bottom">Account name, caption, music</b></div><canvas id="glfx" class="hidden"></canvas><div id="shade"></div><canvas id="kine"></canvas><img id="logoImg" class="hidden" alt=""><div id="guideX" class="guide hidden"></div><div id="guideY" class="guide hidden"></div><div id="xform" class="hidden"><i data-h></i><i data-h></i><i data-h></i><i data-h></i></div><div id="txtBox" class="hidden" title="Drag to move all text, pull a corner or scroll to resize"><i data-h></i><i data-h></i><i data-h></i><i data-h></i></div><div id="objBox" class="hidden"><i data-h></i><i data-h></i><i data-h></i><i data-h></i><b data-r title="Play"></b></div><div id="caption"></div></div></div>
+    <div id="transport">
+      <span id="time"></span>
+      <span class="mid"><button id="btnStart" class="ghost" title="To start"><i data-ic="awal" data-size="18"></i></button><button id="btnPrev" class="ghost" title="Back 1 frame (left arrow)"><i data-ic="mundur" data-size="18"></i></button><button id="btnPlay" class="ghost play" title="Space"><i data-ic="play" data-size="18"></i></button><button id="btnNext" class="ghost" title="Forward 1 frame (right arrow)"><i data-ic="maju" data-size="18"></i></button><button id="btnEnd" class="ghost" title="To end"><i data-ic="akhir" data-size="18"></i></button></span>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="split v" data-split="r" title="Drag to resize"></div>
+  <div class="panel" id="right">
+    <nav class="tabs seg" data-group="r"><button data-tab="ai" class="on"><i data-ic="ai" data-size="18"></i><span>AI Prompt</span></button><button data-tab="prop">Properties</button><button data-tab="script">Transcript</button></nav>
+    <div class="page" data-page="ai">
+      <h3>What should this video be?</h3>
+      <textarea id="brief" rows="6" placeholder="Example: a 45-second TikTok promo for our new café menu. Open with the most eye-catching shot, then the vibe inside, the drinks being made, and end with a call to visit. Drop the bad takes."></textarea>
+      <label class="slider">Target length (seconds)<input type="number" id="target" min="0" placeholder="auto"></label>
+      <label class="check"><input type="checkbox" id="fitVo"> Match video length to the VO</label>
+      <label class="check"><input type="checkbox" id="autoPolish"> Edit brain: auto transitions, zoom &amp; lighting</label>
+      <label class="slider">Edit style<select id="pack"><option value="auto">Auto, follows the music</option><option value="klinik">Event (clean)</option><option value="wah">Wow (3D, doors, ripple, glitch)</option><option value="glitch">Glitch &amp; zoom</option></select></label>
+      <button id="btnPlan" class="wide primary big"><i data-ic="ai" data-size="20"></i><span>Create video from prompt</span></button>
+      <label class="check"><input type="checkbox" id="smartPick"> Shift to the smoothest moments &amp; follow the beat</label>
+      <button id="btnMontage" class="wide"><i data-ic="montase" data-size="18"></i><span>Best-moments montage (no AI)</span></button>
+      <button id="btnBeat" class="wide"><i data-ic="beat" data-size="18"></i><span>Snap cuts to the music beat</span></button>
+      <button id="btnPolish" class="wide"><i data-ic="rapikan" data-size="18"></i><span>Polish this timeline (edit brain)</span></button>
+      <button id="btnSilence" class="wide"><i data-ic="hening" data-size="18"></i><span>Cut silent pauses (no AI)</span></button>
+      <p id="explain" class="small muted"></p>
+      <h3>Revise with a prompt</h3>
+      <textarea id="revision" rows="3" placeholder="Example: make the opening faster, drop the parking lot scene"></textarea>
+      <button id="btnRevise" class="wide">Apply revision</button>
+    </div>
+    <div class="page hidden" data-page="script">
+      <h3>Kinetic text theme</h3>
+      <div id="temaList"></div>
+      <h3>Transcript</h3>
+      <p class="muted small">Fix misheard words and the on-screen text updates too. Wrap key words in *asterisks*.</p>
+      <p id="scriptEmpty" class="muted small">No text in this project yet.</p>
+      <div id="scriptList"></div>
+    </div>
+    <div class="page hidden" data-page="prop">
+      <div id="propClip">
+        <h3 id="edName"></h3>
+        <div id="camBox"><p class="muted small">Camera for this cut</p><div class="chips" id="camModes"></div></div>
+        <label class="slider">Start in footage (sec)<input type="number" id="edStart" step="0.1" min="0"></label>
+        <label class="slider">End in footage (sec)<input type="number" id="edEnd" step="0.1" min="0"></label>
+        <label class="slider">Speed<select id="edSpeed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1">1x (normal)</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="3">3x</option></select></label>
+        <label class="slider">Clip volume <span id="edVolVal"></span><input type="range" id="edVolume" min="0" max="200"></label>
+        <label class="slider">Video size <span id="edScaleVal"></span><input type="range" id="edScale" min="20" max="300"></label>
+        <button id="btnXfReset" class="wide">Reset position &amp; size</button>
+        <p class="muted small">In the preview: drag to move, pull a corner or scroll to zoom, double-click to reset.</p>
+        <p id="edNote" class="muted small"></p>
+      </div>
+      <div id="propShape" class="hidden"></div>
+      <div id="propText">
+        <h3>Selected text</h3>
+        <textarea id="subText" rows="2"></textarea>
+        <p class="muted small">Dynamic style: wrap key words in *asterisks*, e.g.: check your *health* today</p>
+        <label class="slider">Layout<select id="subVariant"></select></label>
+        <button id="btnShuffle" class="wide"><i data-ic="acak" data-size="18"></i><span>Shuffle layout of all text</span></button>
+        <label class="check"><input type="checkbox" id="subCard"> White screen (interlude, covers the video)</label>
+      </div>
+      <h3>Text style (all)</h3>
+      <label class="slider">Animation<select id="stAnim"><option value="none">No animation</option><option value="fade">Fade</option><option value="pop">Pop</option><option value="word">Word highlight</option><option value="reveal">Word by word</option><option value="dinamis">Dynamic Premium</option></select></label>
+      <label class="slider">Highlight color<input type="color" id="stHighlight"></label>
+      <label class="slider">Font<select id="stFont"><option>Arial</option><option>Arial Black</option><option>Segoe UI</option><option>Verdana</option><option>Impact</option><option>Georgia</option></select></label>
+      <label class="slider">Size<input type="range" id="stSize" min="2.5" max="16" step="0.1"></label>
+      <label class="slider">Position from bottom<input type="range" id="stY" min="3" max="90"></label>
+      <label class="slider">Shift left-right<input type="range" id="stX" min="-45" max="45" step="0.5"></label>
+      <p class="muted small">Or drag the text directly in the preview. Applies to all text.</p>
+      <label class="slider">Color<input type="color" id="stColor"></label>
+      <label class="check"><input type="checkbox" id="stBox"> Use background box</label>
+      <label class="slider">Background color<input type="color" id="stBoxColor"></label>
+      <label class="check"><input type="checkbox" id="stUpper"> UPPERCASE</label>
+      <h3>Video</h3>
+      <label class="slider">Frame<select id="fit"><option value="crop">Fill (crop)</option><option value="blur">Blurred background</option></select></label>
+    </div>
+  </div>
+</section>
+
+<div class="split h" data-split="b" title="Drag to change the timeline height"></div>
+
+<section class="panel" id="bottom">
+  <div id="toolbar">
+    <button id="btnUndo" title="Undo (Ctrl+Z)"><i data-ic="undo" data-size="17"></i></button><button id="btnRedo" title="Redo (Ctrl+Y)"><i data-ic="redo" data-size="17"></i></button><i></i>
+    <button id="btnSplit" title="Split at playhead (S)"><i data-ic="belah" data-size="17"></i><span>Split</span></button>
+    <button id="btnTrimL" title="Delete left of playhead (Q)"><i data-ic="buangKiri" data-size="17"></i><span>Trim left</span></button>
+    <button id="btnTrimR" title="Delete right of playhead (W)"><i data-ic="buangKanan" data-size="17"></i><span>Trim right</span></button>
+    <button id="btnDup" title="Duplicate"><i data-ic="gandakan" data-size="17"></i><span>Duplicate</span></button>
+    <button id="btnDel" title="Delete (Delete)"><i data-ic="hapus" data-size="17"></i><span>Delete</span></button>
+    <button id="btnAll" title="Select all (Ctrl+A)"><i data-ic="pilihSemua" data-size="17"></i><span>Select all</span></button>
+    <span id="selBar" class="hidden"><b id="selCount"></b><button id="btnSelDel" class="danger"><i data-ic="hapus" data-size="16"></i><span>Delete selected</span></button><button id="btnSelNone">Cancel</button></span>
+    <span class="grow"></span>
+    <button id="btnSnap" class="on" title="Auto snap"><i data-ic="tempel" data-size="17"></i></button>
+    <button id="btnFitZoom" title="Fit"><i data-ic="pas" data-size="17"></i></button>
+    <button id="btnZoomOut" title="Zoom out timeline"><i data-ic="kecilkan" data-size="17"></i></button><input type="range" id="zoom" min="0" max="100" value="45"><button id="btnZoomIn" title="Zoom in timeline"><i data-ic="besarkan" data-size="17"></i></button>
+  </div>
+  <div id="tl">
+    <div id="heads"><div class="h ruler"></div><div class="h text"><i data-ic="teks" data-size="15"></i>Text</div><div class="h shape"><i data-ic="bentuk" data-size="15"></i>Shapes</div><div class="h video"><i data-ic="jalurVideo" data-size="15"></i>Video</div><div class="h vo"><i data-ic="vo" data-size="15"></i>VO</div><div class="h music"><i data-ic="audio" data-size="15"></i>Music</div></div>
+    <div id="scroll">
+      <div id="tracks">
+        <canvas id="ruler" height="24"></canvas>
+        <div class="track text" id="trText"></div>
+        <div class="track shape" id="trShape"></div>
+        <div class="track video" id="trVideo"></div>
+        <div class="track vo" id="trVo"></div>
+        <div class="track music" id="trMusic"></div>
+        <div id="marquee" class="hidden"></div>
+        <div id="dropline" class="hidden"><b></b></div>
+        <div id="playhead"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="viewHasil" class="view hidden">
+  <div class="vhead"><h2>Clip Results</h2><span id="hasilInfo" class="muted grow"></span><button id="btnAllPick">Select all</button><button id="btnMake" class="primary"><i data-ic="proyek" data-size="16"></i><span>Make projects</span></button><button id="btnHasilClose" title="Close"><i data-ic="tutup" data-size="16"></i></button></div>
+  <div class="kisi" id="hasilGrid"></div>
+</div>
+<div id="viewProyek" class="view hidden">
+  <div class="vhead"><h2>My Projects</h2><span id="proyekInfo" class="muted grow"></span><button id="btnProjAll">Select all</button><button id="btnProjTema">Change theme</button><button id="btnProjDel">Delete</button><button id="btnProjExport" class="primary"><i data-ic="export" data-size="16"></i><span>Export selected</span></button><button id="btnProyekClose" title="Close"><i data-ic="tutup" data-size="16"></i></button></div>
+  <div class="kisi" id="proyekGrid"></div>
+</div>
+
+<div id="busy" class="overlay hidden">
+  <div class="modal"><p id="busyText">Processing…</p><progress id="busyBar"></progress><button id="btnCancel">Cancel</button></div>
+</div>
+<div id="dlPanel" class="hidden"></div>
+<div id="dialog" class="overlay hidden"><div class="modal"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><div class="row end" id="dlgButtons"></div></div></div>
+<audio id="voAudio"></audio><audio id="musicAudio" loop></audio>
+<script src="tauri-api.js"></script>
+<script src="i18n.js"></script>
+<script src="ikon.js"></script>
+<script src="../core/plan.js"></script>
+<script src="gaya.js"></script>
+<script src="kinetik.js"></script>
+<script src="transisi-data.js"></script>
+<script src="transisi-efek.js"></script>
+<script src="gl.js"></script>
+<script src="bentuk.js"></script>
+<script src="app.js"></script>
+<script src="bentuk-ui.js"></script>
+<script src="ekspor.js"></script>
+<script src="klip.js"></script>
+<script src="unduh.js"></script>
+<script src="fitur.js"></script>
+</body>
+</html>

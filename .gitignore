@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+portable/
+*.log
+
+# large helper programs: downloaded with `npm run setup`, not stored in the repo
+bin/
+
+# local files
+.env
+*.local
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# test videos
+*.mp4
+*.mov
+*.mts
+*.m2ts

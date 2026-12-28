@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ClipAI",
+  "version": "2.0.0",
+  "identifier": "id.arimbitech.clipai",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [
+            "**"
+          ],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../bin/ffmpeg.exe": "ffmpeg.exe",
+      "../bin/whisper/": "whisper/",
+      "../bin/speaker/": "speaker/"
+    },
+    "publisher": "PT Arimbi Technology Indonesia",
+    "copyright": "© 2026 Firman Trian Hidayat",
+    "category": "Video",
+    "shortDescription": "Free, open-source AI video editor",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

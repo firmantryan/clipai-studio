@@ -1,0 +1,24 @@
+{
+  "name": "clipai-studio",
+  "version": "2.0.0",
+  "description": "Free, open-source AI video editor for Windows: cut by prompt, turn podcasts into clips, kinetic captions, CapCut-style",
+  "license": "MIT",
+  "homepage": "https://github.com/firmantryan/clipai-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/firmantryan/clipai-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/firmantryan/clipai-studio/issues"
+  },
+  "author": "Firman Trian Hidayat",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup-bin.js",
+    "dev": "tauri dev",
+    "build": "node scripts/setup-bin.js && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
