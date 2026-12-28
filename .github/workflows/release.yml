@@ -42,6 +42,11 @@ jobs:
           Copy-Item "$name/lib/onnxruntime.dll", "$name/lib/sherpa-onnx-c-api.dll" bin/
           Get-ChildItem bin -Filter *.dll
 
+      # Newer Cargo no longer creates target/release/deps, but sherpa-rs-sys still copies DLLs there
+      - name: Prepare the folder sherpa-rs expects
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force src-tauri/target/release/deps | Out-Null
+
       - name: Build the installer
         run: npx tauri build --bundles nsis
 
