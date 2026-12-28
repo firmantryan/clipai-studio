@@ -216,7 +216,7 @@ async function exporting(w, o, cover, file, extra) {
 async function finished(w, done, secs) {
   const first = done[0];
   w.top.textContent = _t("Export complete");
-  const video = el('video', { controls: true, autoplay: true, muted: true, loop: true, playsInline: true });
+  const video = el('video', { controls: true, autoplay: true, muted: true, loop: true, playsInline: true, crossOrigin: 'anonymous' });
   video.src = await call('fileUrl', first.path);
   w.left.replaceChildren(coverBox(video, P.aspect),
     el('button', { className: 'xpromo', onclick: () => { w.close(); showTab('l', 'pod'); } }, el('b', { textContent: _t("Long video to clips") }), el('small', { textContent: _t("Turn one podcast video into many short clips with one click.") })));
