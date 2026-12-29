@@ -255,6 +255,6 @@ If ClipAI is useful to you, give the repo a ⭐ so more creators can find it.
 
 ## Credits & license
 
-ClipAI's code is released under the [MIT](LICENSE) license. © 2026 Firman Trian Hidayat, [PT Arimbi Technology Indonesia](https://arimbitech.id).
+ClipAI's code is released under the [MIT](LICENSE) license. © 2026 [PT Arimbi Technology Indonesia](https://arimbitech.id).
 
 ClipAI uses many great open-source projects, including Tauri, FFmpeg, whisper.cpp, sherpa-onnx, the OpenCV face model, GL Transitions, and yt-dlp. The full list and licenses are in [THIRD_PARTY.md](THIRD_PARTY.md).
